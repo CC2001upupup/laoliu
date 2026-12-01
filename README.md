@@ -4,13 +4,11 @@
 
 风格规则来自 14 篇合作论文的整理，不是 Liu Tao 本人编写或认可的官方产品。
 
-仓库根目录就是技能本身：
+仓库根目录就是技能本身，技能只有一个文件：
 
 ```text
-SKILL.md            # 技能入口
-references/         # 风格规则、记号、术语、核对清单
-scripts/            # style_audit.py
-README_zh-CN.md     # 技能自带的使用说明
+SKILL.md            # 技能全部内容（规则、记号、术语、核对清单）
+README.md           # 本说明
 ```
 
 ## 安装
