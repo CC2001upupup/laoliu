@@ -122,6 +122,29 @@ proof, naming a system with `we call`), follow the constraints.
      placeholder, and label it unverified. After drafting, state in one line
      which references were read in full and which were not. An error here is
      not acceptable.
+   - **Highlight each cited passage in red in Zotero.** Whenever the text
+     quotes, paraphrases, or relies on what a paper says (a sentence, a claim,
+     an assumption, a theorem, a remark, or an equation), mark the supporting
+     passage in that paper's PDF in Zotero so that the user can find it later.
+     Use `zotero_create_annotation` with the PDF attachment key (from
+     `zotero_get_item_children`, not the parent item), the 1-indexed `page`,
+     `text` set to the passage copied exactly from the PDF text layer (as
+     returned by `zotero_read_pdf_pages`), `color='#ff6666'` (red), a
+     `comment`, and the tag `laoliu`. The comment records how we cited the
+     passage, in this form:
+     `Cited in: <our manuscript, or response letter> | <Section, Remark, or
+     Reviewer comment> | Our sentence: "<the sentence we wrote, verbatim>"`.
+     Copy our sentence exactly as it stands in the returned text, with its
+     LaTeX; if the user later revises that sentence, update the comment. Take
+     the manuscript name from the user or the file; if it is unknown, ask
+     rather than guess. Highlight only the sentences relied on, not whole
+     pages. Run `zotero_get_annotations` on the item first and do not add a
+     duplicate highlight. If the text does not match (a garbled equation, a
+     scanned page), highlight a shorter span that matches, or draw a red
+     `rect` box from `zotero_get_page_layout` around the equation or theorem.
+     If Zotero is not writable (`zotero_write_capabilities`), or a paper was
+     read outside Zotero, say so instead of skipping silently. In the one-line
+     report after drafting, also list each highlight (paper, page).
 8. **Derive a step with `By X, we have`.** When a step follows from an
    inequality, identity, equation, assumption, lemma, or theorem, write
    `By X, we have ...` or `By X, we obtain ...`:
@@ -1619,5 +1642,5 @@ prose its name (constraint 19), no sentence, carried over or new, has a
 comparison without its object or an unclear referent (constraint 22), no `the former` or `the latter` with an unclear referent remains (constraint 22), no two Remarks are adjacent, no obvious sentence remains in
 a Remark, zeros follow constraint 13, every list of three or more items has a
 comma before the final `and` or `or`, every equation number referring to a
-system or other object carries its noun, citations use `Lemma 1 of [17]`,
+system or other object carries its noun, citations use `Lemma 1 of [17]`, every passage relied on from a Zotero PDF is highlighted in red (constraint 7),
 modifiers attach correctly, and compression kept every technical qualifier.
