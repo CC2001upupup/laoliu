@@ -146,7 +146,7 @@ proof, naming a system with `we call`), follow the constraints.
      read outside Zotero, say so instead of skipping silently. In the one-line
      report after drafting, also list each highlight (paper, page).
 8. **Derive a step with `By X, we have`.** When a step follows from an
-   inequality, identity, equation, assumption, lemma, or theorem, write
+   inequality, identity, equation, lemma, or theorem, write
    `By X, we have ...` or `By X, we obtain ...`:
    `By the Cauchy--Schwarz inequality, we have`,
    `By Lemma~1 of~\cite{key}, we have`, `By (5) and Lemma 2, we obtain`.
@@ -166,6 +166,14 @@ proof, naming a system with `we call`), follow the constraints.
    (`Assumption 3 implies that ...`). Put a range or condition after the
    predicate: `By Young's inequality, we have, for $t\ge\bar t$,` followed by
    the display. When revising, rewrite every such sentence in the passage.
+   **An Assumption is never X.** Write `Under Assumption 2, ...`, never
+   `By Assumption 2, ...`: `Under Assumption~2, the graph $\mathcal G_i$ is
+   connected, and thus ...`, `Then, under Assumption 3, the matrix ... has
+   exactly one zero eigenvalue`, `Under Assumptions 2 and 3, we have`. This
+   holds in the manuscript and in the response letter, at the start of a
+   sentence and inside it (not `and, by Assumption 1, ...`). `Assumption 3
+   implies that ...` stays allowed. When revising, replace every
+   `By Assumption` and `by Assumption` in the passage.
 9. **Alignment of multi-line displays.** In `align`, `align*`, or `aligned`:
    - When the display has a single relation (one `=`, `\le`, or `<`) and only
      its right-hand side is broken, put the alignment point right after the
