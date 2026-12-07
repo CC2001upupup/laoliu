@@ -1,0 +1,173 @@
+\documentclass[mathserif,envcountsect,11pt,aspectratio=169]{beamer}
+\usepackage{bbding}
+
+
+%%%%%Footnote without number
+\makeatletter
+\def\blfootnote{\xdef\@thefnmark{}\@footnotetext}
+\makeatother
+
+\usepackage{amsthm,amsmath,amsfonts,amssymb,bm}
+\usepackage{animate,booktabs,multirow}
+\usepackage{bbding,pifont,color}
+\usepackage[english]{babel}
+\usepackage{pgf,tikz,epstopdf,subfigure}
+\usepackage[table]{xcolor}
+\usepackage{pgfgantt}
+\usetikzlibrary{arrows.meta,backgrounds,fit,calc,decorations.pathreplacing}
+\definecolor{rorange}{RGB}{220,120,0}
+
+
+\usetikzlibrary{positioning}
+
+
+
+
+
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+
+\makeatletter
+\renewcommand{\@thesubfigure}{\hskip\subfiglabelskip}
+\makeatother
+
+
+\usetikzlibrary{arrows,snakes,backgrounds}
+
+
+\definecolor{firebrick}{RGB}{178,34,34}
+\definecolor{teal}{RGB}{0,128,128}
+\definecolor{navy}{rgb}{0,0,0.5}
+\definecolor{blue}{rgb}{0, 0, 1}
+\definecolor{myteal}{RGB}{0,110,120}
+\definecolor{olive}{RGB}{120,120,40}
+\definecolor{teal}{RGB}{0,110,120}
+\definecolor{steelblue}{RGB}{70,100,140}
+\definecolor{darkgreen}{RGB}{50,90,60}
+
+%\usetheme{CambridgeUS}
+
+\usetheme{Madrid}
+
+\usefonttheme{professionalfonts}
+
+
+\setbeamercovered{transparent}
+
+
+
+\raggedright
+
+
+
+%~~~~~~~~~~~~~~~Theorem
+\setbeamertemplate{theorems}[numbered]%
+\setbeamertemplate{navigation symbols}{}%
+
+
+\newtheorem{Assumption}{\bf  Assumption}
+\newtheorem{Remark}{\bf  Remark}
+\newtheorem{Condition}{\bf Condition}
+\newtheorem{Theo}{\bf  Theorem}
+\newtheorem{Lem}{\bf  Lemma}
+\newtheorem{Cor}{\bf  Corollary}
+\newtheorem{Prob}{\bf  Problem}
+\newtheorem{Def}{\bf  Definition}
+\newtheorem{Proposition}{ \bf  Proposition}
+
+\renewcommand*{\theequation}{\arabic{equation}}
+
+\newcommand{\zero}{\mathbf{0}}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\Aa}{\mathbf{A}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\FF}{\mathbf{F}}
+
+\newcommand{\blue}{\color{blue}}
+\newcommand{\navy}{\color{navy}}
+
+\newcommand{\dingright}{{\bf\color{firebrick}  \large \ding{51}}}
+\newcommand{\dingarrow}{{\color{blue}\bf\large\ding{227}}}
+
+%~~~~~~~~~~~~~~~ paper-specific shorthands
+\newcommand{\col}{\mathrm{col}}
+\newcommand{\blkdiag}{\mathrm{blockdiag}}
+\newcommand{\hA}{\hat{A}}
+\newcommand{\hb}{\hat{b}}
+\newcommand{\bA}{\bar{A}}
+\newcommand{\bbb}{\bar{b}}
+\newcommand{\Gs}{\mathcal{G}_{\sigma(t)}}
+\newcommand{\Ls}{\mathcal{L}_{\sigma(t)}}
+\newcommand{\hLG}{\hat{\mathcal{L}}_{\mathrm{G}}}
+\newcommand{\hLs}{\hat{\mathcal{L}}_{\sigma(t)}}
+\newcommand{\one}{\mathbf{1}}
+
+
+
+\makeatletter
+\setbeamertemplate{footline}
+{
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+			\usebeamerfont{author in head/foot}\insertshortauthor%~~\beamer@ifempty{\insertshortinstitute}{}{(\insertshortinstitute)}
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+			\usebeamerfont{title in head/foot}\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+			\usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+			\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+	\end{beamercolorbox}}%
+	\vskip0pt%
+}
+\makeatother
+
+
+
+\title[CDC 2026]{\bf A State-Partitioned Distributed Observer for Linear Systems over Double-Layered Networks}
+
+\author[C. Chen, T. Liu, \& L. Wang]{ Chen Chen, \and Tao Liu, \and Lili Wang}
+
+\institute[~SUSTech]{\bf Southern University of Science and Technology}
+
+\date[]{\footnotesize
+	\color{navy} \bf The 65th IEEE Conference on Decision and Control\\
+	Honolulu, Hawaii, USA\\
+	December 15--18, 2026}
+
+\medskip
+
+
+
+\vspace{-0.7cm}
+
+\titlegraphic{\includegraphics[height=0.5in]{figures/AIM} \hspace{0.5cm}
+	\includegraphics[height=0.59in]{figures/SUSTech}}
+
+\vspace{0.2cm}
+
+
+
+
+%~~~~~~~~~~~~~~~ TikZ styles used in this talk
+\definecolor{agentgreen}{RGB}{120,190,90}
+\definecolor{aggorange}{RGB}{240,150,40}
+\usetikzlibrary{shapes.geometric}
+\tikzset{
+	agent/.style={circle,draw=darkgreen,thick,fill=agentgreen!45,minimum size=7mm,inner sep=0pt,font=\scriptsize},
+	agg/.style={circle,draw=rorange!80!black,thick,fill=aggorange!70,minimum size=7mm,inner sep=0pt,font=\scriptsize},
+	blk/.style={draw=navy,thick,rounded corners=2pt,fill=navy!6,align=center,font=\footnotesize,inner sep=4pt},
+	hl/.style={draw=firebrick,thick,rounded corners=2pt,fill=firebrick!6,align=center,font=\footnotesize,inner sep=4pt},
+	arr/.style={-{Stealth[length=2.2mm]},thick},
+}
+
+\begin{document}
+
+% ---- frames go here ----
+
+\end{document}

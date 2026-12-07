@@ -4,10 +4,11 @@
 
 风格规则来自 14 篇合作论文的整理，不是 Liu Tao 本人编写或认可的官方产品。
 
-仓库根目录就是技能本身，技能只有一个文件：
+仓库根目录就是技能本身：
 
 ```text
-SKILL.md            # 技能全部内容（规则、记号、术语、核对清单）
+SKILL.md            # 技能全部内容（规则、记号、术语、核对清单，含会议 slides 一节）
+slides/             # 会议 slides 的参考：preamble.tex、frame-patterns.tex、test_frame.sh、render.swift
 README.md           # 本说明
 ```
 

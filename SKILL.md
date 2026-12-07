@@ -1,6 +1,6 @@
 ---
 name: "laoliu"
-description: "LaoLiuWriting (老刘) — draft, revise, or check control-theory manuscript text and response letters in Liu Tao's style for TAC/Automatica, with mathematical verification and a strict no-coinage rule."
+description: "LaoLiuWriting (老刘) — draft, revise, or check control-theory manuscript text and response letters in Liu Tao's style for TAC/Automatica, with mathematical verification and a strict no-coinage rule. Also covers Beamer conference talks (CDC/ACC slides, talk scripts): use it when the user pastes a \\begin{frame} block or asks to fix, split, or review slides."
 ---
 
 # LaoLiuWriting (Liu Tao Tone for Control Papers)
@@ -1574,6 +1574,136 @@ satisfied, tell the user as an open question instead of smoothing it over.
 - Constraints 1, 2, 7, 8, 12, and 16 apply to response letters as to the
   manuscript, and so does the rule on `the former` and `the latter`
   (constraint 22); every statement about a cited work is checked first.
+
+## Conference slides (Beamer)
+
+These rules come from polishing the CDC 2026 talk ("A State-Partitioned
+Distributed Observer for Linear Systems over Double-Layered Networks"). They
+are written against that talk's final, accepted version, which is the
+reference. The folder `slides/` beside this file holds:
+
+- `preamble.tex`: that deck's exact preamble.
+- `frame-patterns.tex`: eleven of its frames, copied verbatim, one per
+  layout pattern. Reuse the structure, not the content.
+- `test_frame.sh`: the test-compile script, which uses `render.swift`.
+
+Constraints 1 (no coinage) and 2 (citation form) apply to slide text as to
+the manuscript.
+
+**Working on slides**
+
+- Answer in Chinese. Keep LaTeX and slide text in English.
+- Return the frame, or the exact block to replace, and say what else around
+  it changes (for example, "the `\bigskip` after it becomes `\medskip`").
+  Edit the `.tex` directly only when the user says `直接改` or `统一`.
+- Change only what was asked. Don't reword, and don't drop a key term to make
+  something fit. The user noticed when "local estimate" and "cluster-level"
+  went missing. If a layout fix needs new wording, make the smallest change,
+  say that it is new, and offer the version without it.
+- Read short instructions literally, in context. Past misreadings:
+  - "上下宽度一致" meant equal heights for the left and right columns.
+  - "第二点加 the" meant adding one word.
+  - "这句不是 the signal" meant restoring the original sentence.
+- Check every change before returning it. Run
+  `slides/test_frame.sh <deck.tex> <frames.tex> <new-scratch-dir>`. It
+  compiles the frames twice with the deck's own preamble, prints any
+  overfull, underfull-vbox and error lines, and renders `p01.png`, … Then look
+  at the PNG for footer clearance, collisions and balance. Write each attempt
+  to a new folder instead of deleting old renders.
+- Once the user has decided, their version is final. Don't raise declined
+  suggestions again.
+
+**Text**
+
+- Display equations: a display that ends the sentence ends with a period;
+  one followed by `where` or more text has no punctuation; a display never
+  ends with a comma. In an `align*` list of definitions, the lines end with
+  commas and the last with a period.
+- Item lists that continue a sentence (a `where` list, or parallel lists such
+  as "Agent $i_j$ measures …") start in lowercase and end with a comma, a
+  comma, then a period.
+- The text after a bold `\textbf{Label:}` starts with a capital letter, and
+  so does the text after a caption prefix such as `Existing: Each agent …`.
+- Colors:
+  - All math is `\navy`.
+  - A few key terms per frame are `{\blue …}`.
+  - Citations are `{\color{teal}[Wang \& Morse, 2018]}`.
+  - Named objects inside a theorem may be blue: `the {\blue distributed observer} \eqref{eq:observer}`.
+- Markers:
+  - `{\dingarrow}` ➢ starts a statement.
+  - `{\dingright}` ✓ starts a conclusion or a resolved point.
+  - `{\bf\color{firebrick}\large\ding{55}}` ✗ starts a limitation.
+  - `{\color{firebrick}\large\ding{72}}` ★ starts the takeaway.
+  - `{\bf\color{firebrick}\Large ?}` starts the open question on the Motivation slide.
+- Only theorem-like environments (`Theo`, `Prob`) get a Beamer box. The
+  user's rule: `这种框只适合放 Theo`.
+- Captions: `{\tiny \bf … .\par}` under a TikZ picture, or `\caption{\tiny \bf … .}`.
+  Each caption is a full sentence ending with a period.
+- Number only the equations that are referenced later (`\label{eq:dac}`),
+  cite them with `\eqref`, and compile twice.
+- Settled wording:
+  - Use "computation and storage burdens", "per-agent", and "part of the full state".
+  - Don't use a term before the slide that introduces it, e.g. intra/inter-cluster before clusters.
+  - Keep symbols such as $\gamma$ out of Main Contributions.
+- A Theorem slide states what the paper's theorem states, and every claim in
+  Conclusions must already appear in the talk. Check both against the
+  paper's `.tex`.
+
+**Layout**
+
+- Theme and frames: Madrid, `aspectratio=169`, 11pt. Frame titles are
+  `\SquareCastShadowTopLeft~Title`. Each `\section` gets a centered divider
+  frame, `{\Large \bf \textcolor{blue}{3.~~Main Results}}`.
+- One idea per frame. Split a crowded frame into two or three frames (the
+  user often asks `拆成两页`); don't shrink the fonts.
+- If the top looks loose and the bottom cramped, compress the TikZ figure
+  vertically: move the nodes closer and shorten the arrows. Separate blocks
+  with `\bigskip` or `\bigskip\medskip`. The last line must clear the footer.
+- Parallel columns:
+  - Use `\begin{columns}[T]` with the same number of items in each column, each item on one line, so the rows line up.
+  - Tune the widths (e.g. `0.47`/`0.51`) until every item fits on one line.
+  - Merge two items to match the count rather than adding filler, e.g. "collects $\hat x_{ij}$ into $\hat x_i := …$".
+- Text next to a figure: `\begin{columns}[c]`, about `0.55` for the text and
+  `0.41` for the figure, with the caption inside the figure's column.
+- Figures:
+  - Use scale 0.75 or more, so the figure is readable.
+  - Center the main object with an invisible `\path (-5.2,0) (5.2,0);` when a side node unbalances it.
+  - Keep edge labels clear of boxes.
+  - Remove a figure that only repeats an equation.
+- Keep a bullet whole when the user wants it whole. Short definition lists
+  use `\setlength{\itemsep}{6pt}` to `9pt`.
+- TikZ styles from the preamble:
+  - Nodes: `agent` is a green circle and `agg` an orange circle.
+  - Arrows: `arr` is the arrow tip; measurements are firebrick arrows.
+  - `intra`: two-way darkgreen links within a cluster.
+  - `inter`: very thick firebrick links between clusters.
+  - `coll`: dashed navy agent–aggregator links.
+  - Use one arrow style per kind of link across the whole deck.
+
+**Structure of a 15-minute CDC talk**
+
+The CDC 2026 deck had 33 pages and a script of about 1450 words, which takes
+about 13.5 minutes:
+
+1. Title and Outline.
+2. Introduction: motivating example; setup; objective; the existing approach over two frames (equations, then figure plus Limitation); Motivation ("existing vs. our idea" with a red ?); Main Contributions as a 3-item enumerate.
+3. Problem Formulation: network, partition, selection matrix, agents and aggregators, the two challenges, problem and assumptions.
+4. Main Results: the ideal observer and why it fails, the idea, the algorithm, the observer, the implementation table, the theorem and a remark.
+5. Numerical Example: system, matrices, topology, partition, results.
+6. Conclusions: a 3-item enumerate.
+7. Thank You.
+
+The user keeps the talk script in Word by hand. After frames are merged,
+split or reordered, list the new page numbers and the script sentences
+affected. Don't edit the `.docx` unless asked.
+
+**Reviewing a deck (`整体过一遍`)**
+
+1. Compile twice. Look for errors, undefined references, and overfull boxes above about 2pt.
+2. Render every page with `swift slides/render.swift deck.pdf outdir` and look at each one.
+3. Check the text rules above.
+4. Check consistency: notation and claims against the paper, terms used before they are introduced, and repetition within a frame (a caption repeating the Limitation, for example).
+5. Report in three groups: should fix, worth considering, confirmed fine. Give test-compiled code for each fix, and don't edit the file.
 
 ## Scope
 

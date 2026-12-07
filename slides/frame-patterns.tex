@@ -1,0 +1,363 @@
+% Frame patterns from the final CDC 2026 deck (A State-Partitioned Distributed Observer ...).
+% Copied verbatim from the accepted version: reuse the structure, not the content.
+% Macros and TikZ styles (agent, agg, arr, blk, hl) come from preamble.tex.
+
+%======================================================================
+% Section divider (one per \section; the Outline frame lists the sections)
+%======================================================================
+	\section{\bf Main Results}
+	
+	\begin{frame}
+		\begin{center}
+			{\Large \bf \textcolor{blue}{3.~~Main Results}}
+		\end{center}
+	\end{frame}
+
+%======================================================================
+% Lead line + display + `where` + itemized symbol list
+%======================================================================
+	\begin{frame}{\SquareCastShadowTopLeft~Full-State Distributed Observers}
+		
+		{\dingarrow} Most existing distributed observers {\color{teal}[Wang \& Morse, 2018; Kim, Lee, \& Shim, 2020]} take the form
+		\[
+		\navy \dot{\hat x}_i = A \hat x_i + L_i \big( y_i - C_i \hat x_i \big) + g P_i \textstyle\sum_{p \in \mathcal N_i} \big( \hat x_p - \hat x_i \big)
+		\]
+		where
+		
+		\medskip
+		
+			\begin{itemize}
+			\setlength{\itemsep}{9pt}
+			\item $\navy L_i \in \RR^{n \times m_i}$ is an {\blue observer gain},
+			\item $\navy P_i \in \RR^{n \times n}$ is a {\blue projection matrix},
+			\item $\navy g > 0$ is a {\blue coupling gain},
+			\item $\navy \mathcal N_i$ is the {\blue neighbor set} of agent $\navy i$.
+		\end{itemize}
+		
+	\end{frame}
+
+%======================================================================
+% Figure with caption + red-cross Limitation line
+%======================================================================
+	\begin{frame}{\SquareCastShadowTopLeft~Full-State Distributed Observers}
+		
+		{\dingarrow} Each agent $\navy i$ stores and uses the full matrices $\navy A$ and $\navy C_i$ to estimate the full state $\navy x$.
+		
+		\bigskip
+		
+		\begin{figure}
+			\centering
+			\begin{tikzpicture}[scale=1.15,every node/.style={font=\footnotesize}]
+				\foreach \k/\xx/\lab in {1/0/1, 2/3.8/2, 3/7.6/N}{
+					\node[agent,minimum size=6.5mm] (a\k) at (\xx,0) {$\lab$};
+					\draw[thick,navy,fill=navy!8] (\xx-1.1,1.05) rectangle (\xx+0.3,2.05);
+					\node at (\xx-0.4,1.55) {$A$};
+					\draw[thick,navy,fill=navy!8] (\xx-1.1,0.5) rectangle (\xx+0.3,0.9);
+					\node at (\xx-0.4,0.7) {$C_{\lab}$};
+					\draw[thick,firebrick,fill=firebrick!8] (\xx+0.55,0.5) rectangle (\xx+1.2,2.05);
+					\node at (\xx+0.875,1.275) {$\hat x_{\lab}$};
+				}
+				\draw[dashed,thick,darkgreen] (a1)--(a2);
+				\draw[dashed,thick,darkgreen] (a2)--(a3) node[midway,fill=white,inner sep=1pt]{$\cdots$};
+			\end{tikzpicture}
+
+			\caption{\tiny \bf Agent $i$ stores $A \in \RR^{n \times n}$ and $C_i \in \RR^{m_i \times n}$, and maintains $\hat x_i \in \RR^n$.}
+		\end{figure}
+		
+		\bigskip
+		
+		{\bf\color{firebrick}\large\ding{55}} \textbf{Limitation:} Since $\navy A \in \RR^{n \times n}$ and $\navy C_i \in \RR^{m_i \times n}$, the per-agent storage and computation scale as $\navy O(n^2)$, which is costly for {\blue large-scale} systems.
+		
+	\end{frame}
+
+%======================================================================
+% Text column | figure column
+%======================================================================
+	\begin{frame}{\SquareCastShadowTopLeft~Distributed State Estimation}
+		
+		{\dingarrow} The power grid example can be simply modeled as
+		\vspace{-0.1cm}
+		\[
+		\navy \dot x(t) = A x(t),\qquad y(t) = C x(t)
+		\]
+		where $\navy x(t) \in \RR^n$ is the {\blue state} and $\navy y(t) \in \RR^m$ is the {\blue output}.
+		
+		\medskip \bigskip
+		
+		\begin{columns}[c]
+			\column{0.55\textwidth}
+			{\dingarrow} The output is measured by $\navy N$ agents, where agent $\navy i$ measures
+			\[
+			\navy y_i(t) = C_i x(t) \in \RR^{m_i}
+			\]
+			where $\navy C_i \in \RR^{m_i \times n}$ with $\navy \sum_{i=1}^{N} m_i = m$, and
+			\[
+			\navy y = \col(y_1, \ldots, y_N), \quad C = \col(C_1, \ldots, C_N).
+			\]
+			
+			\column{0.41\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.7, every node/.style={font=\footnotesize}]
+				\draw[thick,navy,fill=navy!6] (0,0) rectangle (1.0,4);
+				\foreach \yy in {1,2,3} \draw[dashed,navy] (0,\yy)--(1.0,\yy);
+				\node at (0.5,3.5) {$y_1$}; \node at (0.5,2.5) {$y_2$}; \node at (0.5,1.6) {$\vdots$}; \node at (0.5,0.5) {$y_N$};
+				\node[font=\normalsize] at (1.55,2) {$=$};
+				\draw[thick,navy,fill=navy!6] (2.1,0) rectangle (6.1,4);
+				\foreach \yy in {1,2,3} \draw[dashed,navy] (2.1,\yy)--(6.1,\yy);
+				\node at (4.1,3.5) {$C_1$}; \node at (4.1,2.5) {$C_2$}; \node at (4.1,1.6) {$\vdots$}; \node at (4.1,0.5) {$C_N$};
+				\draw[thick,firebrick,fill=firebrick!8] (6.5,0) rectangle (7.3,4);
+				\node[font=\small] at (0.5,-0.5) {$y$};
+				\node[font=\small] at (4.1,-0.5) {$C$};
+				\node[font=\small] at (6.9,-0.5) {$x$};
+			\end{tikzpicture}
+			
+			\smallskip
+			{\tiny \bf Row blocks of $y$ and $C$.\par}
+		\end{columns}
+		
+	\end{frame}
+
+%======================================================================
+% Figure on top + two parallel lists with equal item counts
+%======================================================================
+	\begin{frame}{\SquareCastShadowTopLeft~Agents and Aggregators}
+		
+		{\centering
+		\begin{tikzpicture}[every node/.style={font=\scriptsize},
+			intra/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,darkgreen},
+			inter/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]},very thick,firebrick},
+			coll/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,dashed,navy!70},
+			box/.style={draw=black!55,dashed,thick,rounded corners=7pt}]
+			\path (-5.2,0) (5.2,0); % keep cluster i centered
+			\draw[box] (-2.9,-0.5) rectangle (2.9,1.7);
+			\node[font=\scriptsize\bfseries,anchor=north east] at (2.85,1.65) {Cluster $i$};
+			\node[agg,minimum size=6.5mm] (g) at (0,1.15) {$i$};
+			\node[agg,minimum size=6.5mm] (gp) at (-5.2,1.15) {$p$};
+			\node[agent,minimum size=6.5mm] (a1) at (-2.0,0) {$i_1$};
+			\node[agent,minimum size=6.5mm] (a2) at (-0.7,0) {$i_2$};
+			\node at (0.65,0) {$\cdots$};
+			\node[agent,minimum size=6.5mm] (a3) at (2.0,0) {$i_{k_i}$};
+			\draw[intra] (a1)--(a2);
+			\draw[intra] (a2)--(0.3,0);
+			\draw[intra] (1.0,0)--(a3);
+			\foreach \a in {a1,a2,a3} \draw[coll] (g)--(\a);
+			\draw[inter] (gp)--(g) node[pos=0.25,above,black]{$\hat x_p,\ \hat x_i$};
+			\foreach \a/\lab in {a1/1,a2/2,a3/{k_i}} \draw[arr,firebrick] ([yshift=-0.55cm]\a.south)--(\a.south) node[pos=0,below,black]{$y_{i\lab}$};
+		\end{tikzpicture}
+		
+		{\tiny \bf Cluster $i$ with $k_i$ agents and one aggregator.\par}
+	}
+	
+	\bigskip
+		
+		\begin{columns}[T]
+			\column{0.47\textwidth}
+			{\dingarrow} {\blue Agent} $\navy i_j$
+			\begin{itemize}
+				\item measures $\navy y_{ij} := C_{ij} x_{ij}$,
+				\item stores and uses only $\navy A_{ij}$ and $\navy C_{ij}$,
+				\item maintains a {\blue local estimate} $\navy \hat x_{ij} \in \RR^{n_{ij}}$.
+			\end{itemize}
+			
+			\column{0.51\textwidth}
+			{\dingarrow} {\blue Aggregator} $\navy i$
+			\begin{itemize}
+				\item collects $\navy \hat x_{ij}$ into $\navy \hat x_i := \textstyle\sum_{j=1}^{k_i} E_{ij}^T \hat x_{ij} \in \RR^n$,
+				\item exchanges $\navy \hat x_i$ with neighboring aggregators,
+				\item sends corrections back to the agents.
+			\end{itemize}
+		\end{columns}
+		
+	\end{frame}
+
+%======================================================================
+% Two challenges side by side, each ending with a red cross
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Two Challenges}
+	
+	
+	\begin{columns}[T]
+		\column{0.48\textwidth}
+		{\bf (i) Dimension mismatch:} The agents estimate sub-states of {\blue different dimensions}.
+		\begin{figure}
+			\centering
+			\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+				\path[use as bounding box] (-0.3,-0.8) rectangle (4.3,2.48);
+				\foreach \k/\xx/\h in {1/0/1.75, 2/1.2/0.7, 3/2.4/1.3, 4/3.6/1.05}{
+					\draw[thick,firebrick,fill=firebrick!12] (\xx,0) rectangle (\xx+0.4,\h);
+					\node[above] at (\xx+0.2,\h) {$\hat x_{i\k}$};
+					\node[agent,minimum size=5.5mm] at (\xx+0.2,-0.5) {$i_{\k}$};
+				}
+			\end{tikzpicture}
+			\vspace{-0.1cm}
+			\caption{\tiny \bf $\hat x_{ij} \in \RR^{n_{ij}}$ with different $n_{ij}$.}
+		\end{figure}
+		
+		
+		{\bf\color{firebrick}\ding{55}} Standard {\blue consensus-based} distributed observers {\blue cannot} be directly applied.
+		
+		\column{0.5\textwidth}
+		{\bf (ii) Dynamic coupling:} The dynamics of $\navy x_{ij}$ depend on {\blue all the other agents} within cluster $\navy i$:
+		\[
+		\navy \dot x_{ij} = E_{ij} \dot x = \textstyle\sum_{q=1}^{k_i} E_{ij} A_{iq} x_{iq}.
+		\]
+		\begin{figure}
+			\centering
+			\begin{tikzpicture}[every node/.style={font=\scriptsize},
+				intra/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,darkgreen}]
+				\path[use as bounding box] (-2.4,-0.3) rectangle (2.4,1.2);
+				\node[agent,minimum size=5.5mm] (j) at (0,0) {$i_j$};
+				\node[agent,minimum size=5.5mm] (q1) at (-2.0,0.8) {$i_1$};
+				\node[agent,minimum size=5.5mm] (q2) at (0,1.05) {$i_2$};
+				\node[agent,minimum size=5.5mm] (q3) at (2.0,0.8) {$i_{k_i}$};
+				\node at (1.0,0.95) {$\cdots$};
+				\draw[intra] (q1)--(j);
+				\draw[intra] (q2)--(j);
+				\draw[intra] (q3)--(j);
+			\end{tikzpicture}
+			\vspace{-0.1cm}
+			\caption{\tiny \bf $\dot x_{ij}$ involves the sub-states of all the other agents.}
+		\end{figure}
+
+		
+		{\bf\color{firebrick}\ding{55}} Agent $\navy i_j$ needs the information of {\blue all} the other agents to update its estimate $\navy \hat x_{ij}$.
+	\end{columns}
+	
+\end{frame}
+
+%======================================================================
+% Problem block + enumerated assumptions
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Problem and Assumptions}
+	
+	\begin{Prob}
+		Design for each agent $\navy i_j$ a local observer such that, for any initial conditions,
+		\[
+		\navy \limsup_{t \to \infty} \| \hat x_{ij}(t) - x_{ij}(t) \| \le \varepsilon
+		\]
+		where $\navy \varepsilon > 0$ can be made {\blue arbitrarily small}.
+	\end{Prob}
+	
+	\bigskip\medskip
+	
+	{\dingarrow} \textbf{Assumptions:}
+	\smallskip
+	\begin{enumerate}
+		\setlength{\itemsep}{8pt}
+		\item The matrix pair $\navy (C, A)$ is {\blue observable}.
+		\item The intra-cluster graphs $\navy \mathbb G_i$ and the inter-cluster graph $\navy \mathcal G$ are {\blue connected}.
+		\item The matrix $\navy A$ is {\blue neutrally stable}.
+	\end{enumerate}
+	
+\end{frame}
+
+%======================================================================
+% Labelled equation with underbraces + schematic + check-mark callbacks
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Distributed Observer}
+	
+		{\dingarrow} The {\blue local observer} of agent $\navy i_j$ is
+	\begin{equation}\label{eq:observer}
+		\navy \dot{\hat x}_{ij} = \underbrace{E_{ij} w_{ij}}_{\text{\scriptsize\color{black} DAC algorithm}} + \underbrace{g E_{ij} P_i \textstyle\sum_{p \in \mathcal N_i} \big( \hat x_p - \hat x_i \big)}_{\text{\scriptsize\color{black} correction from aggregator $i$}}
+	\end{equation}
+	
+	\vspace{-0.4cm}
+	\begin{figure}
+		\centering
+		\begin{tikzpicture}[every node/.style={font=\scriptsize},
+			intra/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,darkgreen},
+			inter/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]},very thick,firebrick},
+			coll/.style={-{Stealth[length=1.6mm]},thick,dashed,navy!70}]
+			\node[agg,minimum size=5.5mm] (g) at (0,1.7) {$i$};
+			\node[agg,minimum size=5.5mm] (gp) at (-3.6,1.7) {$p$};
+			\node[agent,minimum size=5.5mm] (a) at (0,0) {$i_j$};
+			\node[agent,minimum size=5.5mm] (b) at (3.6,0) {$i_q$};
+			\draw[inter] (gp)--(g) node[midway,above,black]{$\hat x_p,\ \hat x_i$};
+			\draw[coll] ([xshift=-1.5mm]a.north)--([xshift=-1.5mm]g.south) node[midway,left,black]{$\hat x_{ij}$};
+			\draw[coll] ([xshift=1.5mm]g.south)--([xshift=1.5mm]a.north) node[midway,right,black]{correction};
+			\draw[intra] (a)--(b) node[midway,above,black]{$w_{ij},\ w_{iq}$};
+			\draw[arr,firebrick] (-1.6,0)--(a) node[pos=0,left,black]{$y_{ij}$};
+		\end{tikzpicture}
+		\vspace{-0.1cm}
+		\caption{\tiny \bf Schematic of the local observer of agent $i_j$.} 
+	\end{figure}
+	
+	\vspace{-0.2cm}
+	
+	{\dingright} \textbf{Dimension mismatch:} The signals $\navy w_{ij}$ and the cluster-level estimates $\navy \hat x_i$ are {\blue $\navy n$-dimensional}.
+	
+	\medskip
+	
+	{\dingright} \textbf{Dynamic coupling:} The agent $\navy i_j$ exchanges the signal $\navy w_{ij}$ only with its {\blue neighbors}.
+	
+\end{frame}
+
+%======================================================================
+% Offline/Online labels + comparison table + star takeaway
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Implementation}
+	
+	{\dingarrow} \textbf{Offline:} Compute the observer gain $\navy L_i$ and the projection matrix $\navy P_i$ from $\navy (C_i, A)$.
+	
+	\bigskip
+	
+	{\dingarrow} \textbf{Online:} Agent $\navy i_j$ uses $\navy L_i$, and aggregator $\navy i$ applies $\navy P_i$ in the correction.
+	
+	\bigskip
+	
+\begin{table}
+	\centering
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{l|c|c}
+		\hline
+		\textbf{Per agent} & \textbf{Full-state observer} & \textbf{Proposed observer} \\
+		\hline
+		State estimate & $\navy \hat x_i \in \RR^n$ & $\navy \hat x_{ij} \in \RR^{n_{ij}}$ \\
+		Stored matrices & $\navy A$, $\navy C_i$, $\navy L_i$, $\navy P_i$ & $\navy A_{ij}$, $\navy C_{ij}$, $\navy L_i$ \\
+		Storage and computation & $\navy O(n^2)$ & $\navy O(n n_{ij} + n m_i)$ \\
+		\hline
+	\end{tabular}
+\end{table}
+	
+	\bigskip
+	
+{\color{firebrick}\large\ding{72}} The state partition reduces the per-agent {\blue computation and storage burdens}.
+\end{frame}
+
+%======================================================================
+% Theorem block (the only boxed content) + Remark
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Theorem}
+	
+	\begin{Theo}
+		Under Assumptions 1 to 3, for any given $\navy \varepsilon > 0$, there exist a coupling gain $\navy g > 0$ and a tracking gain $\navy \gamma > 0$ such that the {\blue distributed observer} \eqref{eq:observer} with the {\blue DAC algorithm} \eqref{eq:dac} satisfies
+		\[
+		\navy \limsup_{t \to \infty} \| \hat x_{ij}(t) - x_{ij}(t) \| \le \varepsilon.
+		\]
+		Moreover, the ultimate bound goes to zero as the tracking gain $\navy \gamma$ goes to infinity.
+	\end{Theo}
+	
+	\bigskip\bigskip
+	
+	{\dingright} \textbf{Remark:} The result reveals a {\blue trade-off} between scalability and estimation accuracy.
+	
+\end{frame}
+
+%======================================================================
+% Conclusions as an enumerate
+%======================================================================
+\begin{frame}{\SquareCastShadowTopLeft~Conclusions}
+	
+	\begin{enumerate}
+		\item We developed a {\blue state-partitioned} distributed observer for linear systems over {\blue double-layered} networks.
+		
+		\bigskip\medskip
+		
+		\item The proposed observer reduces the {\blue per-agent} computation and storage burdens.
+		
+		\bigskip\medskip
+		
+	\item The estimation error can be made arbitrarily small by increasing the tracking gain $\navy \gamma$.
+	\end{enumerate}
+	
+\end{frame}
