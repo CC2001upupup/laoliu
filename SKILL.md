@@ -1361,19 +1361,35 @@ Use it as a functional order, not a sentence template.
   synonym pair the manuscript could mix (node/vertex, agent/node, edge/link,
   graph/network) and fix every occurrence, including text already agreed
   earlier in the session.
-  Before writing a sentence that names an object already introduced, look up
-  the word the manuscript used when it introduced that object, and use that
-  word; do not switch to a synonym that feels natural in the local context
-  (这种错误不要再犯了). Example: Section II defines `$\mathcal V = \{1, 2,
+  The rule covers properties, results, and phrases, not only nouns
+  (stressed: `不要出现这种莫名其妙不一样的东西和表达`). Examples from the
+  single-layer LS paper: a lone `system (x) is exponentially stable` in a
+  paper that otherwise says `converges exponentially` (it brings in a concept
+  the paper never defines or uses again, and for a time-varying system claims
+  uniformity the proof does not show) becomes `$\vartheta(t)$ converges
+  exponentially to zero`; `converges to a point` becomes `converges to a
+  vector` or the symbol itself, as in the Lemma; `for any initial condition
+  $\zeta(0)$` becomes `for any initial state $\zeta(0)$` when $\zeta(t)$ is
+  called the state; `the set of all the equilibria` becomes `the set of
+  equilibria` (the shorter phrase already means all of them), used in every
+  section and in the Lemma; `the graph
+  $\mathcal G_{\sigma(t)}$` and `the switching graph $\mathcal
+  G_{\sigma(t)}$` are not mixed; `The proof is thus completed.` becomes
+  `This completes the proof.` when the other proofs end that way. An
+  acronym used in the body is defined at its first appearance in the
+  Introduction. For observability, follow the user's convention (Axb_TAC):
+  the noun is abbreviated after `the uniform complete observability (UCO)
+  property` in the Introduction (`its UCO property`, `the UCO property of
+  system (x)`), and the adjective is always written out (`is uniformly
+  completely observable`). When checking a section, grep the whole paper
+  for the variants of each key term and phrase, and report each odd one
+  with its replacement.
+  Example: Section II defines `$\mathcal V = \{1, 2,
   \ldots, c\}$ is the node set`, so the tree $\mathcal T$ on the same set is
   `a fixed tree with the node set $\mathcal V$`, `a tree with $c$ nodes`,
   `edge $l$ leaves node $i$`, and `have node $i$ as an endpoint`, never
-  `vertex`, even though graph theory books say vertex. When a new object
-  shares a set with an earlier one (a tree on the agents' node set), it uses
-  the same word, so that the reader sees it is the same set. Before
-  returning any text, search it for each synonym pair the manuscript could
-  mix (node/vertex, agent/node in prose, edge/link, graph/network) and fix
-  every occurrence, including text already agreed earlier in the session.
+  `vertex`, even though graph theory books say vertex (`agent/node in prose`
+  is also a pair to search for).
 - Defaults for the user's own manuscripts on double-layered or switching
   networks (do not apply them to change supplied mathematics):
   - `node` for the elements of $\mathcal V$ in every graph of the paper,
@@ -1406,9 +1422,37 @@ Use it as a functional order, not a sentence template.
   `\mathcal G_{\sigma(t)}`.
 - List a family inline as `$x_{ij}$, $j = 1, \ldots, k_i$,`, not
   `$\{x_{ij}\}_{j=1}^{k_i}$`.
-- State a symbol's dimension only where it first appears
-  (`there exists $\eta \in \mathbb R^{d_P}$ such that ...`), not again in
-  later sentences or in the `where` clause of a later display.
+- **Dimension at first appearance (mandatory; stressed: `第一次出现要加维数！！`).**
+  Every vector, matrix, and vector-valued function gets its dimension where it
+  first appears (`there exists $\eta \in \mathbb R^{d_P}$ such that ...`),
+  not again in later sentences or in the `where` clause of a later display.
+  This covers every kind of first appearance: a state and an output
+  (`where $\eta(t) \in \mathbb R^{d}$ is the state and $y_\eta(t) \in
+  \mathbb R^{m_\zeta}$ is the output`); a symbol defined by `:=` in a
+  `where` clause (`$\tilde D_{\sigma(t)} := D_{\sigma(t)} U \in \mathbb
+  R^{m_\zeta \times d}$`); a projector, transition matrix, or basis matrix
+  (`Let $\Pi \in \mathbb R^{n_\zeta \times n_\zeta}$ be the orthogonal
+  projector onto $\mathcal W$`, `$\Phi_\vartheta(t, t^*) \in \mathbb R^{d
+  \times d}$`); an output written in a display (`$y_\vartheta(t) =
+  \tilde D_{\sigma(t)} \vartheta(t) \in \mathbb R^{m_\zeta}$`); an agent's
+  local quantity (`$\varepsilon_i \in \mathbb R^{m_i}$`, `$\varphi_i \in
+  \mathbb R^n$`); a stacked vector or stacked matrix (`$\hat L_{\sigma(t)}
+  \in \mathbb R^{cn \times cn}$`, `$\beta_i \in \mathbb R^{1 \times
+  (c-1)}$`); an error and its components (`where $e_x(t) \in \mathbb
+  R^{cn}$, $e_r(t) \in \mathbb R^m$, and $e_w(t) \in \mathbb R^{n_w}$`); a
+  system matrix of the error system (`$C_{\sigma(t)} \in \mathbb
+  R^{(m+2cn+n_w) \times n_\xi}$`). A new size symbol is defined at the same
+  place (`where $n_\xi := \ldots$`). When the dimension is determined by an
+  earlier object, still write it at the first appearance; put it in the
+  display that defines the object when that is where the object first
+  appears. A twin section (Section V) carries the same dimensions.
+- **Whenever asked to check or review a passage or section, sweep it for
+  dimensions as a separate step** (the user: `特别让你check的时候这部分不要
+  忘了`). List every symbol that first appears in the passage (including
+  symbols in `where` clauses, displays, Lemma statements, and Appendix
+  proofs) and confirm that each has its dimension at that place; report each
+  missing one with the corrected sentence. Do not skip this step because the
+  passage was checked before.
 - `\quad`, not `\qquad`, between an equation and its qualifier. Upright labels
   in subscripts (`T_{\mathrm c}`). One environment-name casing. `\appendices`
   for several appendices. Hyphenated labels (`eq-thm-rate`, `lem-`, `thm-`,
@@ -1774,7 +1818,12 @@ ask whether it is a mathematical statement that a later step uses, and move
 the rest to a Remark or delete it (constraint 22); read each paragraph as a reader who
 has not seen the derivation and check that its purpose or conclusion comes
 first (constraint 17); in a proof, reread every line and ask
-whether its reason is written (constraint 11). Check that no new name or
+whether its reason is written (constraint 11). Check that every vector and
+matrix has its dimension at its first appearance, and, when the request is a
+check or review, do the dimension sweep as its own step (Notation section).
+Check that one property or result is stated in one phrase throughout (no lone
+`stable`, `point`, `initial condition`, or undefined acronym among
+`converges exponentially`, `vector`, `initial state`). Check that no new name or
 acronym was added, every named object carries its symbol and every symbol in
 prose its name (constraint 19), no sentence, carried over or new, has a
 comparison without its object or an unclear referent (constraint 22), no `the former` or `the latter` with an unclear referent remains (constraint 22), no two Remarks are adjacent, no obvious sentence remains in
