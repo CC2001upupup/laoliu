@@ -56,9 +56,19 @@ proof, naming a system with `we call`), follow the constraints.
    needed fact in place, or move the sentence after the item. The Introduction
    may preview results and give the paper roadmap. Outside it, a lead-in may
    announce the next item in words (`The following lemma characterizes ...`)
-   but not by number. Two exceptions: a figure or table may be cited where it
-   is first introduced, even if it floats a little later; and a pointer to a
-   proof in an Appendix is fine (`The proof is given in Appendix B.`).
+   but not by number. Three exceptions: a figure or table may be cited where it
+   is first introduced, even if it floats a little later; a pointer to a
+   proof in an Appendix is fine (`The proof is given in Appendix B.`); and
+   where the paper turns abruptly to a different topic, a sentence may say in
+   words, without `\ref` or numbers, why the reader is taken there and where it
+   is used or extended later. Example: a least squares paper whose Section III
+   switches to a general class of linear switched systems opens with `In this
+   section, we establish an exponential convergence result for the following
+   class of linear switched systems, which will be used in the analysis of the
+   next two sections:`; a remark on the price of an algorithm may end with
+   `In the next section, we show that, if ..., then ...`. The user: "适当向后没事，
+   毕竟我们突然转向" — without the pointer the reader does not know why the
+   topic changed. Do not flag these sentences.
 4. **Remarks: after what they discuss, never two in a row, nothing obvious.**
    - A Remark on a Theorem, Lemma, Proposition, Assumption, or algorithm sits
      right after its statement, or after its proof when it explains the proof.
