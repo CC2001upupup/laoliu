@@ -7,8 +7,9 @@
 仓库根目录就是技能本身：
 
 ```text
-SKILL.md            # 技能全部内容（规则、记号、术语、核对清单，含会议 slides 一节）
+SKILL.md            # 技能全部内容（规则、记号、术语、核对清单，含会议 slides 一节和投稿 PDF 一节）
 slides/             # 会议 slides 的参考：preamble.tex、frame-patterns.tex、test_frame.sh、render.swift
+submission/         # 投稿网站 PDF 上传报错的工具：check_fonts.sh、fix_pdf.sh、export_pdf.m
 README.md           # 本说明
 ```
 

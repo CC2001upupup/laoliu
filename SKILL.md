@@ -1,6 +1,6 @@
 ---
 name: "laoliu"
-description: "LaoLiuWriting (老刘) — draft, revise, or check control-theory manuscript text and response letters in Liu Tao's style for TAC/Automatica, with mathematical verification and a strict no-coinage rule. Also covers Beamer conference talks (CDC/ACC slides, talk scripts): use it when the user pastes a \\begin{frame} block or asks to fix, split, or review slides."
+description: "LaoLiuWriting (老刘) — draft, revise, or check control-theory manuscript text and response letters in Liu Tao's style for TAC/Automatica, with mathematical verification and a strict no-coinage rule. Also covers Beamer conference talks (CDC/ACC slides, talk scripts): use it when the user pastes a \\begin{frame} block or asks to fix, split, or review slides. Also covers PDF upload errors on PaperPlaza/PaperCept submission sites (PDFlib error, fonts of MATLAB figures): how to fix, check, and test."
 ---
 
 # LaoLiuWriting (Liu Tao Tone for Control Papers)
@@ -1758,6 +1758,126 @@ affected. Don't edit the `.docx` unless asked.
 3. Check the text rules above.
 4. Check consistency: notation and claims against the paper, terms used before they are introduced, and repetition within a frame (a caption repeating the Limitation, for example).
 5. Report in three groups: should fix, worth considering, confirmed fine. Give test-compiled code for each fix, and don't edit the file.
+
+## Submission PDFs (PaperPlaza / PaperCept upload errors)
+
+Use this section when the user reports that the journal or conference site
+(PaperPlaza, PaperCept: TAC, Automatica, L-CSS, CDC, ACC) rejects a PDF, or
+before a submission whose paper contains MATLAB figures. Answer in Chinese.
+The folder `submission/` beside this file holds:
+
+- `check_fonts.sh`: lists the fonts of a figure PDF, or of a paper given as
+  its `.tex`, that the site will hit.
+- `fix_pdf.sh`: rewrites a figure or a whole PDF with Ghostscript.
+- `export_pdf.m`: a MATLAB function to use in place of `exportgraphics`.
+
+**The error**
+
+After the upload, the site shows its processing log and then
+
+```text
+PDFlib Exception occurred: PDFlib Error [1118] PDF_fit_pdi_page: Handle parameter
+or option of type 'page' has bad value -1 at resubmission.pl line ...
+Could not create file without bookmarks and annotations
+There is no pdf file ready to be submitted
+```
+
+Read the log first. In the failing case every check reports 0 errors, the
+step `HK Not subset check` lists `Font not subset` for `Helvetica`,
+`mwa_cmr10`, `mwa_cmmi10`, `mwb_cmmi10`, or other `mwa_`/`mwb_` names, and the
+step `Fixup Subset fonts` follows with a list of fonts.
+
+**What is known**
+
+- The fonts named in the log come from vector PDFs exported by MATLAB
+  (`exportgraphics` or `print`, with tick labels in Helvetica and LaTeX
+  interpreter text in `mwa_*`/`mwb_*`). Each of these fonts is embedded, but
+  its `/BaseFont` name has no subset prefix, while its `/FontName` has one.
+- The site therefore rewrites the fonts of the whole PDF, and then fails to
+  read its own output when it removes bookmarks and annotations. The uploaded
+  PDF itself is valid.
+- Tested on the public PDF test with the same processing profile: a test PDF
+  with an original MATLAB figure gets the same `Font not subset` hits and the
+  `Fixup Subset fonts` step; the same test PDF with the figure rewritten by
+  `fix_pdf.sh` gets no hit, and the fix-up step does not run at all.
+- Not established: why the removal step fails after the fix-up. The public
+  test did not reproduce the PDFlib error, even with the original figure. Say
+  so; do not present the font fix-up as the proven cause of the crash.
+- The PDF version is not the cause. Adding `\pdfminorversion=4` and
+  `\pdfobjcompresslevel=0` changed nothing, and the site accepts PDF 1.7.
+  Do not suggest these two lines as a fix.
+- The fonts are in the figures of every round, so the error is not new when
+  it appears. Ask who uploaded the earlier rounds before saying that
+  something changed.
+
+**Fixes, in order of preference**
+
+1. Rewrite each MATLAB figure once, then compile as usual:
+   `submission/fix_pdf.sh fig.pdf fig_fixed.pdf`. The page size is kept and
+   the figure stays vector. Keep the original (a copy elsewhere, or the
+   Trash), replace the figure, and compile.
+2. Rewrite the final PDF: `submission/fix_pdf.sh paper.pdf paper_gs.pdf`, or
+   print the PDF to PDF, or use `Repair` on the site's PDF test page. Each
+   regenerates the whole file; check the page count and the figures of the
+   result before uploading it.
+3. For figures still to be made, replace
+   `exportgraphics(gcf, file, 'ContentType', 'vector')` by
+   `export_pdf(gcf, file)` from `submission/export_pdf.m`, which runs
+   Ghostscript after the export. No MATLAB export option was found that
+   changes how the fonts are written.
+
+A figure rewritten by 1 is overwritten when its MATLAB script runs again;
+say so when the project has such a script.
+
+**Checking**
+
+- A figure: `submission/check_fonts.sh fig.pdf`. A paper:
+  `submission/check_fonts.sh paper.tex`, which compiles once into a temporary
+  folder and does not touch the project. `ok` means no font will be hit. A
+  compiled PDF cannot be checked directly, because pdfTeX stores its objects
+  in compressed object streams.
+- After replacing figures, compile in a copy first and compare with the PDF
+  before the change: same page count, no error, no missing file, the same
+  labels in the `.aux`, and page renders (`gs -sDEVICE=pnggray -r100`) that
+  differ only on the pages of the replaced figures and only by a few pixels.
+  Then look at one replaced figure.
+- Look at every MATLAB figure once at high resolution. The axes toolbar
+  (zoom, pan, and home icons) is sometimes exported into the top right corner
+  of an axes; `export_pdf.m` turns it off before exporting.
+
+**Testing on the site**
+
+- The PDF test of a journal needs a login, and its link carries a session
+  that expires after 60 minutes. Do not enter a password; ask the user to log
+  in or to run the test.
+- The public PDF test needs no login:
+  `https://css.paperplaza.net/conferences/scripts/pdftest.pl`. Choose a
+  conference, then the type of submission and `Initial`, then upload. It runs
+  the same processing steps and shows the log under `View the Log`. It checks
+  conference requirements, so ignore its complaints about the page count,
+  the paper size, and, for a test page with almost no text, searchability.
+  Read only the `HK Not subset check` and `Fixup Subset fonts` steps and the
+  line `Bookmarks and annotations were removed`.
+- Uploading sends the file to an outside site. Ask the user before uploading
+  anything, and prefer a test PDF made for the purpose: one figure and
+  placeholder text, with no title, author, or manuscript text. Upload it once
+  with the original figure and once with the rewritten figure, and compare
+  the two logs.
+- When the browser tool cannot choose a local file: the upload form is a
+  plain `multipart/form-data` POST to the same address, with no login and no
+  cookie. Open the upload step in the browser, read the hidden fields of the
+  form `pdftest` (among them `nextTempName` and `Hash`), and post them
+  together with `File=@test.pdf` and `Upload=Upload` by `curl`, sending each
+  value with `--form-string`. A `nextTempName` works once; the result page
+  carries the next one. The log is returned by a POST of
+  `Token=&ConfID=<id>&ViewLog=ON&ID=<nextTempName>` to
+  `conversion_aja.pl` in the same folder.
+
+**Reporting**
+
+Say what was tested and what was not: which files, which checks passed, and
+that only an upload on the journal's own page settles whether the site
+accepts the PDF.
 
 ## Scope
 
