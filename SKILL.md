@@ -124,6 +124,21 @@ proof, naming a system with `we call`), follow the constraints.
      and point to the exact theorem, remark, footnote, or equation.
    - Never attribute a paper's summary of other works (for example, a Remark
      describing other authors' Lyapunov functions) to that paper's own proof.
+   - **Respect the original wording first, then give our reading with
+     `i.e.,`** (`必要要先尊重原文，然后引出我们自己的判断可以用i.e.,`). When
+     the text states a cited paper's condition or result in a form the paper
+     does not use (an equivalent restatement), write the paper's own form at
+     the first mention in the running text, followed by `i.e.,` and our form;
+     later mentions use our form only. Example: Mou et al. (SCL 2016) write
+     `$A'A$ is nonsingular`, and the manuscript compares rank conditions on
+     $A$; the first mention reads `the matrix $A^T A$ in \cite{Mou2016} is
+     required to be nonsingular, i.e., $A$ has full column rank`, and later
+     sentences say `$A$ ... full column rank`. Keep the paper's content
+     exactly; only the notation follows the manuscript ($A^T$ for $A'$).
+     Never present the equivalent restatement as the paper's own words. A
+     comparison table may use our form throughout, since it compares the
+     same object ($A$, not $A^T A$) across all papers; the user knows this
+     and does not want the table changed.
    - Check each paper separately before writing a claim about a group
      (`Existing results assume ... [a, b, c]` needs all three read). Do not
      stretch one finding into `all existing methods`; say a paper does not
