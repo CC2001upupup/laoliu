@@ -1578,6 +1578,18 @@ the symbols for the graph, the node set, and the time origin.
 - In response letters, use the same wording (`perhaps the least restrictive
   condition on the graph as it allows the graph to be disconnected at any
   time instant`) with the same citations, instead of an unhedged superlative.
+- **Preposition: `over` a network or graph, never `for`.** An algorithm, an
+  observer, a problem, or a convergence result is stated `over` the network
+  (the user: `这个 for 不行，固定搭配是 over`): `distributed algorithms over
+  jointly connected switching networks`, `we propose another distributed
+  algorithm over jointly connected switching networks whose ...`, `converges
+  exponentially over switching networks`, `over fixed and connected
+  networks`, and in Liu Tao's titles `... Over Jointly Connected Switching
+  Networks`. Not `a distributed algorithm for jointly connected switching
+  networks`. When a sentence is rewritten, check this pairing again: the
+  `for` slips in when `over` is already used nearby. `for` stays for what the
+  algorithm computes or solves (`an algorithm for computing least squares
+  solutions`, `the algorithm for solvable linear equations`).
 
 ## Mathematical correctness (non-skippable)
 
