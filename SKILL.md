@@ -22,6 +22,91 @@ Where Liu Tao's published papers do something the constraints forbid (forward
 references, adjacent Remarks, `it is clear` in place of a step, an omitted
 proof, naming a system with `we call`), follow the constraints.
 
+## Drafting the Abstract and the Introduction (binding; read this first)
+
+First drafts of these two parts were repeatedly far from what the user
+wanted, although every sentence followed the rules below. The cause was the
+structure, chosen silently, not the sentences. This section decides the
+structure; constraint 19 polishes the sentences afterwards.
+
+1. **Outline first, English second.** For a new Abstract or Introduction, or
+   a rewrite of a whole one, first give the user an outline in Chinese: one
+   line per sentence (Abstract) or per paragraph (Introduction), saying what
+   it states and why it stands there. Write the English only after the user
+   agrees. Skip this only when the user asks for the text at once or for a
+   change of single sentences. Before the outline, read the user's most
+   recent finalized Abstract and Introduction, if one is at hand, and use
+   them as the model; read also the log of wordings already rejected.
+2. **Abstract: seven moves, in this order.**
+   1. What the paper studies, in the words of the title, and who knows what
+      (`This paper studies ... over ..., where each agent knows only ...`).
+   2. What existing results achieve and under which restrictions, as its own
+      sentence (`Existing algorithms achieve ... either ..., or ... under
+      ...`).
+   3. The goal, as the contrast to move 2 (`In contrast, this paper aims to
+      achieve ..., without requiring ...`).
+   4. The general result that the rest rests on (`To this end, we first
+      establish ... for a class of ... by exploiting ...`).
+   5. The first design (`Then, we use ... to ..., and propose ...`) and its
+      result with its condition (`Leveraging this result, we show that ...
+      under ...`).
+   6. The second design: what it improves, from what to what, and the price,
+      i.e., its stronger condition (`Moreover, we propose another ..., which
+      reduces ... from ... in the first ... to ..., and show that it also ...
+      if ...`).
+   7. The example, if there is one.
+
+   Do not pack moves 2 and 3 into one long `Unlike existing results, which
+   require ..., this paper ...` sentence. Do not number the moves in the
+   Abstract (`First, ... Second, ...`: the user: `有点断层`); link them by
+   `To this end`, `Then`, `Leveraging ...`, `Moreover`. Do not say a second
+   time what move 3 already says.
+3. **Introduction: driven by difficulties, not by classes of papers.** Do
+   not group the literature by network type, by continuous and discrete time,
+   or by author and list what each paper does. Each paragraph removes a
+   difficulty left by the previous one and leaves the next one. Order: the
+   problem and who knows what; why it is difficult; the simplest idea and why
+   it falls short; the remedies in the literature and the restrictions that
+   remain; what is still missing in the setting of this paper; the ideas for
+   that setting and the price of each; the gap (`To the best of our knowledge,
+   ...`); the contributions; the roadmap.
+   - Open each paragraph by naming the difficulty it addresses. `One idea is
+     ...` and `Another idea is ...` need `to overcome this difficulty`, with
+     the difficulty stated just before; otherwise the reader does not see
+     what the ideas are for.
+   - The first paragraph only states the problem. No `has attracted
+     considerable attention` with a block of citations; later paragraphs cite
+     each paper where it is discussed.
+   - Every paper cited in a group (`the algorithms in [a, b, c] require ...`)
+     has been introduced before. Merge two sentences that say the same thing
+     about two papers. Leave to the comparison table what the paragraph does
+     not use. At most one `also` per paragraph.
+4. **Same order and symmetry everywhere.** The Abstract, the list of
+   contributions, the sections, and the Conclusion present the results in the
+   same order; a general result that has its own section comes first and is a
+   contribution of its own. Two designs are described with the same items in
+   the same order, and the network condition is stated for both. A
+   contribution runs: purpose and condition, why the condition makes the
+   design possible, what is gained, the result. A result that holds under a
+   condition says so (`gives a condition under which ...`). The title, the
+   first sentence of the Abstract, `Motivated by ..., this paper studies ...`,
+   and the first sentence of the Conclusion use the same words for the topic.
+5. **No phrase that the literature does not use.** Before writing a phrase
+   for an assumption, a network condition, or a property, look for the
+   wording in Liu Tao's papers and in the cited papers. If there is none, say
+   so and offer two or three candidates at once with what each one means
+   exactly; do not try one invention after another (the user: `看看老刘的写法，
+   你给出我从来没见过`). The Abstract, the Introduction, and the Conclusion
+   name a condition and do not explain its details; the exact statement is in
+   the Assumption. When the user proposes a short name, check only whether it
+   can be misread seriously; if the Assumption makes it exact, accept it.
+6. **Summary claims cover every paper read, not only the table.** Before
+   `Existing results require A and B` or `... A or B`, check each paper read
+   for this project, including those the manuscript does not cite: one paper
+   that needs only A makes `and` false. When a paper improves an earlier one,
+   say what it improves and what it still requires, not only that it points
+   out a shortcoming of the earlier one.
+
 ## User constraints (binding)
 
 1. **No coinage.** Never invent a technical term, compound-noun label, method
@@ -559,7 +644,9 @@ proof, naming a system with `we call`), follow the constraints.
    Quote the original sentence, then give the revision. In a whole-paragraph
    review, list only real problems, and say plainly when nothing needs to
    change. Always follow the user's latest decision over earlier ones.
-19. **Introduction and Abstract prose.**
+19. **Introduction and Abstract prose.** The structure is fixed by the section
+   `Drafting the Abstract and the Introduction` above; the items here concern
+   the sentences.
    - Keep the Introduction at the level of ideas and leave algorithmic
      devices to the body. For example, multiplying each contribution by the
      number of agents so that an average equals a sum belongs to the DAC
@@ -681,9 +768,6 @@ proof, naming a system with `we call`), follow the constraints.
      ...`); name the subject instead (`Hence, distributed state estimation,
      where ..., has been extensively studied.`). Use one word per property
      across the paper (`fixed` graph everywhere, not `static` in one place).
-     When a long `Unlike ..., we develop ..., where ...` sentence is hard to
-     read, split it as `In existing ..., each agent .... In contrast, we
-     develop ...`.
 20. **Numerical examples must respect the setting and be checked.**
    - The example must not undercut the paper's premise. For a partitioned
      observer, no cluster may observe the state from the stacked local
@@ -1148,27 +1232,19 @@ proof, naming a system with `we call`), follow the constraints.
 
 Use it as a functional order, not a sentence template.
 
-- **Abstract**, about five sentences, single paragraph, no display equation.
+- **Abstract**: single paragraph, no display equation; order and moves as in
+  `Drafting the Abstract and the Introduction`.
   The Abstract is the part outsiders read most, so it must be the easiest to
-  understand: use only ordinary expressions that the body also uses (one term
-  per object, aligned with the body), and no term that the Abstract itself
-  does not explain (not `local term`, `consensus term`, `node`, or `the
-  estimates of the local term`; write what is done, e.g., `uses only the
-  information that neighboring agents already exchange in the DAC
-  algorithm`). Order: what the paper studies; the setting; `Unlike existing results, which require
-  A, this paper considers B, provided that C`; `By modeling ... and exploiting
-  ..., we establish ... and derive ...`. Keep the system class, network
+  understand: use only ordinary expressions that the body also uses, one term
+  per object (undefined terms: constraint 19). Keep the system class, network
   condition, convergence property, and gain or initialization restriction that
   limit the headline claim. Do not upgrade asymptotic to exponential, a rate
   bound to an exact rate, or `may` to an established application. End with a
   simulation sentence only when a simulation exists.
-- **Introduction**: application background, then why the problem is
-  distributed, then prior work grouped by method (each cited paper read first,
-  constraint 7), then the limitation, then the gap and why it matters in
-  practice, then why the standard analysis fails, then one contribution
-  paragraph (`Motivated by ..., this paper studies ...`), then the roadmap
-  (`The rest of this paper is organized as follows.`), then a short unnumbered
-  Notation paragraph.
+- **Introduction**: order as in `Drafting the Abstract and the Introduction`
+  (each cited paper read first, constraint 7), ending with the contributions
+  (`Motivated by ..., this paper studies ...`), the roadmap (`The rest of this
+  paper is organized as follows.`), and a short unnumbered Notation paragraph.
   - Literature moves seen in Liu Tao's papers: `Reference [21] first solved
     ...`; `The monograph [2] further strengthened the result of [21] by ...`;
     `Later, reference [12] showed that ...`; `Nevertheless, ... has not been
@@ -1967,7 +2043,9 @@ These are coauthored papers; do not infer who wrote which sentence.
 ## Before returning text
 
 Quietly check claim fidelity, dependency order, terminology consistency, and
-repetition. Check constraints 1 to 24; in a proof, check that no two
+repetition. For an Abstract or an Introduction, check that the user agreed to
+the outline and that the text follows the section `Drafting the Abstract and
+the Introduction`, move by move. Check constraints 1 to 24; in a proof, check that no two
 consecutive sentences share the form `..., we have ...` and that every
 equation operated on or cited later has a number (constraint 23); for each
 sentence of the main text,
