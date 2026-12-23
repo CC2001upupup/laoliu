@@ -202,9 +202,9 @@ structure; constraint 19 polishes the sentences afterwards.
    `zotero_get_item_fulltext`, `zotero_read_pdf_pages`); read as text by
    default and switch to page images only where equations are garbled. Do not
    open or list local folders such as `~/Zotero/storage` unless strictly
-   necessary. If Zotero lacks the paper, try the publisher or arXiv page, then
-   ask the user for the PDF. An abstract, a snippet, a search summary, or
-   memory is not enough.
+   necessary. If Zotero lacks the paper, try the publisher or arXiv page in the
+   way constraint 25 prescribes, then ask the user for the PDF. An abstract, a
+   snippet, a search summary, or memory is not enough.
    - Check the setting, method, assumptions, result, authors, venue, and year,
      and point to the exact theorem, remark, footnote, or equation.
    - Never attribute a paper's summary of other works (for example, a Remark
@@ -1227,6 +1227,35 @@ structure; constraint 19 polishes the sentences afterwards.
      the same topic; extend that subsection's opening sentence (`... derives
      the error system ... and characterizes its set of equilibria.`) and
      check that no `\ref` points to the removed label.
+25. **Literature search and network access.** These rules hold for every
+   research task, in the main session, in every subagent, and in every
+   parallel session or workflow. A subagent does not see this file: write the
+   rules into its brief.
+   - **Built-in browser first.** Visit academic websites (IEEE Xplore,
+     ScienceDirect, Springer, arXiv, Crossref, Google Scholar, and the like)
+     with the built-in browser of Claude Desktop (tools
+     `mcp__Claude_Browser__*`). A paper that is already in Zotero is read
+     there (constraint 7).
+   - **No external browser.** Do not call the user's own Chrome, Safari, or
+     any other external browser on your own initiative.
+   - **Command-line access keeps the proxy.** When `curl`, Python, or another
+     tool goes online, keep the existing proxy and sandbox configuration.
+     Never bypass the proxy and never fall back to a direct connection; if
+     the proxy is unavailable, stop the request and say so.
+   - **Do not touch the network configuration.** Never modify Clash, Guard,
+     the system proxy, or the related environment variables. Leave the
+     existing SSH servers and the GitHub configuration as they are.
+   - **An obstacle does not block the task.** At a CAPTCHA, a paywall, an
+     access restriction, or a request for additional authorization, look for
+     another lawful public source first (the arXiv version, the authors' page,
+     an institutional repository). Do not solve or bypass a CAPTCHA. Record a
+     paper that cannot be obtained in a list of pending items (title, authors,
+     DOI, what is missing, which sentence needs it), and continue with the
+     other independent tasks.
+   - **Verify every bibliographic item.** The title, authors, year, volume,
+     issue, pages, and DOI are checked against the publisher, Crossref, or the
+     Zotero record. Mark explicitly what has not been verified. Never make up
+     an item.
 
 ## Paper skeleton
 
@@ -2045,7 +2074,7 @@ These are coauthored papers; do not infer who wrote which sentence.
 Quietly check claim fidelity, dependency order, terminology consistency, and
 repetition. For an Abstract or an Introduction, check that the user agreed to
 the outline and that the text follows the section `Drafting the Abstract and
-the Introduction`, move by move. Check constraints 1 to 24; in a proof, check that no two
+the Introduction`, move by move. Check constraints 1 to 25; in a proof, check that no two
 consecutive sentences share the form `..., we have ...` and that every
 equation operated on or cited later has a number (constraint 23); for each
 sentence of the main text,
