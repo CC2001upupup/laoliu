@@ -1274,6 +1274,40 @@ structure; constraint 19 polishes the sentences afterwards.
      issue, pages, and DOI are checked against the publisher, Crossref, or the
      Zotero record. Mark explicitly what has not been verified. Never make up
      an item.
+26. **No overly defensive writing (stressed four times in one message:
+   `不要做过强的防御性写作！！！`).** This holds for every part of a paper,
+   for response letters, for review reports, and for the briefs given to
+   other sessions.
+   - Do not add a sentence, a condition, a citation, a footnote, or a Remark
+     whose only purpose is to block a possible objection: ruling out an
+     approach that nobody would use, calling our own bound conservative,
+     explaining that the initial states were not selected, repeating a
+     comparison, or listing exceptions to a summary sentence.
+   - If a sentence is correct, leave it as it is (`如果我们没问题就可以不改`).
+     When checking a manuscript, ask of each proposed change whether the
+     current text is wrong. If it is not, do not propose the change; a safer
+     or weaker wording is not a reason (`is required to` stays, although the
+     cited paper says `for simplicity, we assume`).
+   - A real error is still corrected, with the smallest change: a false
+     statement, a wrong or second-hand citation (constraint 7), a hypothesis
+     that a proof uses but the result does not state, or a skipped step
+     (constraint 11).
+   - State the main line and the result directly, once.
+   - When the user says that a manuscript takes no more large changes,
+     propose only corrections of real errors.
+27. **Working mode in Claude Code for a paper project.** The main conversation
+   judges, divides the work, and checks the results; separate sessions, which
+   the user can open and steer, do the larger pieces of work, in parallel when
+   they are independent. The main conversation stays clean (`主对话保持干净`):
+   it holds decisions and short conclusions, while long reading, drafts, and
+   intermediate progress stay in the sessions. A session may
+   start its own subagents to work in parallel (`我要的是效率 速度 准确！`). It
+   confirms their results against the originals before reporting. A session
+   that has been given a task does it and does not pass it on to another
+   session. Every brief is self-contained and carries the rules on source
+   files (constraint 18), literature (constraints 7 and 25), and defensive
+   writing (constraint 26). No source file of a manuscript is changed unless
+   the user says so.
 
 ## Paper skeleton
 
@@ -2092,7 +2126,9 @@ These are coauthored papers; do not infer who wrote which sentence.
 Quietly check claim fidelity, dependency order, terminology consistency, and
 repetition. For an Abstract or an Introduction, check that the user agreed to
 the outline and that the text follows the section `Drafting the Abstract and
-the Introduction`, move by move. Check constraints 1 to 25; in a proof, check that no two
+the Introduction`, move by move. Check constraints 1 to 27; delete every
+sentence, and every proposed change, that only guards against an objection
+(constraint 26); in a proof, check that no two
 consecutive sentences share the form `..., we have ...` and that every
 equation operated on or cited later has a number (constraint 23); for each
 sentence of the main text,
