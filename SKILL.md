@@ -228,8 +228,13 @@ structure; constraint 19 polishes the sentences afterwards.
      Exception decided by the user: Lemma 1 of Anderson (IEEE TAC, 1977) for
      uniform complete observability under output injection stays as it is,
      since Liu Tao's papers always cite it this way
-     (`老刘都是这么用的`), although its proof is one line that refers to an
-     earlier paper. Do not propose to change it, nor its `if and only if`.
+     (`老刘都是这么用的`) and state that the lemma was first presented there
+     as a dual of an earlier theorem. Do not propose to change it, nor its
+     `if and only if`.
+     Before proposing to change any citation or standard phrase, look it up
+     in Liu Tao's papers and in the user's earlier manuscripts on the same
+     topic; a usage that is the same there is settled
+     (`很多写法都是固定下来的`).
      Check this for every citation when reviewing a manuscript, and highlight
      the original source in red when the citation changes.
    - **Respect the original wording first, then give our reading with
