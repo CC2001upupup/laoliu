@@ -209,6 +209,24 @@ structure; constraint 19 polishes the sentences afterwards.
      and point to the exact theorem, remark, footnote, or equation.
    - Never attribute a paper's summary of other works (for example, a Remark
      describing other authors' Lyapunov functions) to that paper's own proof.
+   - **Cite the original source, never a citation of a citation**
+     (`不能出现引用的引用`). When the manuscript takes a definition, lemma,
+     theorem, condition, or method from a paper, check in the original text
+     whether that paper itself introduces or proves it, or takes it from
+     another source. Signs of the latter: `See [16, p. 35]`, `the following
+     lemma from [x]`, `[x, Lemma 2]`, or a statement given with a reference
+     and without a proof. Then follow the reference, read the source it
+     names, repeat until the source that really gives the item is reached,
+     and cite that source with its own number or page. Example: Definition 1
+     of a paper states uniform complete observability with `See [16, p. 35]`;
+     the manuscript cites page 35 of [16], not Definition 1 of that paper.
+     Never copy the number or page from the intermediate paper without
+     opening the original; if the original cannot be read, say so and mark
+     the citation as unverified. Two cases are not citations of citations:
+     the paper restates a known fact and proves it (a textbook lemma with a
+     proof), and our sentence is about the paper's own algorithm or result.
+     Check this for every citation when reviewing a manuscript, and highlight
+     the original source in red when the citation changes.
    - **Respect the original wording first, then give our reading with
      `i.e.,`** (`必要要先尊重原文，然后引出我们自己的判断可以用i.e.,`). When
      the text states a cited paper's condition or result in a form the paper
@@ -2093,5 +2111,7 @@ prose its name (constraint 19), no sentence, carried over or new, has a
 comparison without its object or an unclear referent (constraint 22), no `the former` or `the latter` with an unclear referent remains (constraint 22), no two Remarks are adjacent, no obvious sentence remains in
 a Remark, zeros follow constraint 13, every list of three or more items has a
 comma before the final `and` or `or`, every equation number referring to a
-system or other object carries its noun, citations use `Lemma 1 of [17]`, every passage relied on from a Zotero PDF is highlighted in red (constraint 7),
+system or other object carries its noun, citations use `Lemma 1 of [17]`, every
+cited definition or result is cited from its original source and not from a paper
+that quotes it (constraint 7), every passage relied on from a Zotero PDF is highlighted in red (constraint 7),
 modifiers attach correctly, and compression kept every technical qualifier.
