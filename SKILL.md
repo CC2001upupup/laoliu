@@ -225,6 +225,11 @@ structure; constraint 19 polishes the sentences afterwards.
      the citation as unverified. Two cases are not citations of citations:
      the paper restates a known fact and proves it (a textbook lemma with a
      proof), and our sentence is about the paper's own algorithm or result.
+     Exception decided by the user: Lemma 1 of Anderson (IEEE TAC, 1977) for
+     uniform complete observability under output injection stays as it is,
+     since Liu Tao's papers always cite it this way
+     (`老刘都是这么用的`), although its proof is one line that refers to an
+     earlier paper. Do not propose to change it, nor its `if and only if`.
      Check this for every citation when reviewing a manuscript, and highlight
      the original source in red when the citation changes.
    - **Respect the original wording first, then give our reading with
